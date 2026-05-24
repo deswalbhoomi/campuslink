@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusLink</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    a { text-decoration: none; color: inherit; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+      height: 100vh;
+    }
+
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+    }
+
+
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('BACKGROUND.png');
+      background-size: cover;
+      background-position: center 30%;
+      filter: brightness(0.38) saturate(0.7);
+    }
+
+    
+    .hero__tint {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse at 70% 60%,
+        rgba(30, 90, 50, 0.45) 0%,
+        transparent 65%
+      );
+    }
+
+    .hero__fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to right,
+        rgba(8, 8, 8, 0.75) 0%,
+        rgba(8, 8, 8, 0.35) 55%,
+        transparent 100%
+      );
+    }
+
+  
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.6rem 5vw;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #4ade80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-size: 1rem;
+      color: #0f0f0f;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2.5rem;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    .btn-cta {
+      background: #4ade80;
+      color: #0f0f0f;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 0.6rem 1.5rem;
+      border-radius: 9999px;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn-cta:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    
+    .hero__body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 5vw;
+      max-width: 680px;
+    }
+
+    .hero__label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #4ade80;
+      margin-bottom: 1.4rem;
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(3rem, 6vw, 5.2rem);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      color: #fff;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: #4ade80;
+    }
+
+    .hero__sub {
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.52);
+      line-height: 1.8;
+      max-width: 44ch;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero__actions {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .btn-primary {
+      background: #4ade80;
+      color: #0f0f0f;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 0.85rem 2rem;
+      border-radius: 9999px;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+
+    .btn-ghost {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.5);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: #fff; }
+    .arrow { display: inline-block; transition: transform 0.2s; }
+    .btn-ghost:hover .arrow { transform: translateX(5px); }
+
+   
+    .hero__stats {
+      display: flex;
+      gap: 3rem;
+      padding: 1.8rem 5vw;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat-num {
+      font-family: 'Fraunces', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 0.2rem;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      h1 { font-size: 2.6rem; }
+      .hero__stats { gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <!-- Background layers -->
+    <div class="hero__bg"></div>
+    <div class="hero__tint"></div>
+    <div class="hero__fade"></div>
+
+    <div class="hero__content">
+
+  
+      <nav>
+        <div class="logo">
+          <div class="logo-mark">C</div>
+          CampusLink
+        </div>
+        <ul class="nav-links">
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Explore</a></li>
+          <li><a href="#">Community</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Docs</a></li>
+        </ul>
+        <a href="#" class="btn-cta">Get Started</a>
+      </nav>
+
+      
+      <div class="hero__body">
+        <div class="hero__label">IIT Delhi · Student Platform</div>
+        <h1>
+          Your campus life,<br>
+          <em>finally one place.</em>
+        </h1>
+        <p class="hero__sub">
+          Assignments, schedules, events, notes, and expenses —
+          all in one calm and modern space. Less chaos. More clarity.
+        </p>
+        <div class="hero__actions">
+          <a href="#" class="btn-primary">Explore the platform</a>
+          <a href="#" class="btn-ghost">See how it works <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      
+    </div>
+  </section>
+  <section class="features">
+
+    <p class="feature-tag">WHY CAMPUSLINK</p>
+
+    <h2>
+        Everything students need.
+        <span>One clean system.</span>
+    </h2>
+
+    <div class="feature-cards">
+
+        <div class="card">
+            <h3>Smart Academic Tracking</h3>
+
+            <p>
+                Organize assignments, schedules, deadlines and attendance in one calm workspace.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Campus Community</h3>
+
+            <p>
+                Stay connected with events, discussions, student updates and campus life.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Expense & Life Management</h3>
+
+            <p>
+                Track spending, manage routines and simplify everyday student life.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+<section class="dashboard-showcase">
+
+    <div class="dashboard-text">
+
+        <p class="dashboard-tag">
+            PLATFORM PREVIEW
+        </p>
+
+        <h2>
+            Built for
+            <span>modern student life.</span>
+        </h2>
+
+        <p class="dashboard-sub">
+            A calm and connected workspace for schedules,
+            assignments, attendance and campus updates.
+        </p>
+
+        <a href="#" class="dashboard-btn">
+            Explore Dashboard
+        </a>
+
+    </div>
+
+
+    <div class="dashboard-ui">
+
+        <!-- Sidebar -->
+        <div class="dashboard-sidebar">
+
+            <div class="side-logo">
+                Flow
+            </div>
+
+            <ul>
+                <li>Dashboard</li>
+                <li>Assignments</li>
+                <li>Attendance</li>
+                <li>Community</li>
+                <li>Expenses</li>
+            </ul>
+
+        </div>
+
+        
+        <div class="dashboard-main">
+
+            <div class="top-cards">
+
+                <div class="mini-card">
+                    <h4>Attendance</h4>
+                    <p>89%</p>
+                </div>
+
+                <div class="mini-card">
+                    <h4>Assignments</h4>
+                    <p>4 Pending</p>
+                </div>
+
+            </div>
+
+            <div class="large-card">
+
+                <h3>Today’s Schedule</h3>
+
+                <div class="schedule-item">
+                    <span>DSA Lecture</span>
+                    <span>9:00 AM</span>
+                </div>
+
+                <div class="schedule-item">
+                    <span>Lab Session</span>
+                    <span>1:00 PM</span>
+                </div>
+
+                <div class="schedule-item">
+                    <span>Club Meeting</span>
+                    <span>6:00 PM</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<footer class="footer">
+
+    <div class="footer-left">
+
+        <div class="footer-logo">
+            CampusLink
+        </div>
+
+        <p>
+            A modern platform designed to simplify student life and bring everything together in one place.
+        </p>
+
+    </div>
+
+    <div class="footer-links">
+
+        <div class="footer-column">
+            <h4>Platform</h4>
+
+            <a href="#">Features</a>
+            <a href="#">Dashboard</a>
+            <a href="#">Community</a>
+        </div>
+
+        <div class="footer-column">
+            <h4>Resources</h4>
+
+            <a href="#">Docs</a>
+            <a href="#">Support</a>
+            <a href="#">Privacy</a>
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
+
